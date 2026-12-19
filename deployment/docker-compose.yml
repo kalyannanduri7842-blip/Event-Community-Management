@@ -3,12 +3,12 @@ services:
     image: mysql:8.0
     container_name: eventsphere-mysql
     environment:
-      MYSQL_DATABASE: eventsphere_db
-      MYSQL_USER: eventsphere_user
-      MYSQL_PASSWORD: eventsphere_dev_password
-      MYSQL_ROOT_PASSWORD: eventsphere_root_password
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-eventsphere_db}
+      MYSQL_USER: ${MYSQL_USER:-eventsphere_user}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
     ports:
-      - "3311:3306"
+      - "3312:3306"
     volumes:
       - eventsphere_mysql_data:/var/lib/mysql
     healthcheck:
@@ -26,13 +26,13 @@ services:
         condition: service_healthy
     environment:
       SPRING_PROFILES_ACTIVE: mysql
-      SERVER_PORT: 8101
-      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/eventsphere_db?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
-      SPRING_DATASOURCE_USERNAME: eventsphere_user
-      SPRING_DATASOURCE_PASSWORD: eventsphere_dev_password
-      JWT_SECRET: ${JWT_SECRET:-EventSphereEnterpriseSecretKey2026ForHS512SigningMustBeAtLeast64BytesLong!}
+      SERVER_PORT: 8102
+      SPRING_DATASOURCE_URL: ${SPRING_DATASOURCE_URL}
+      SPRING_DATASOURCE_USERNAME: ${SPRING_DATASOURCE_USERNAME}
+      SPRING_DATASOURCE_PASSWORD: ${SPRING_DATASOURCE_PASSWORD}
+      JWT_SECRET: ${JWT_SECRET}
     ports:
-      - "8101:8101"
+      - "8102:8102"
 
   frontend:
     build:
@@ -41,7 +41,7 @@ services:
     depends_on:
       - backend
     ports:
-      - "5189:80"
+      - "5190:80"
 
 volumes:
   eventsphere_mysql_data:
