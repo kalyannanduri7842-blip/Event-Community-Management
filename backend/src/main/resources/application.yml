@@ -1,0 +1,29 @@
+server:
+  port: ${SERVER_PORT:8101}
+
+spring:
+  application:
+    name: eventsphere-platform
+  datasource:
+    url: jdbc:h2:mem:eventsphere_dev;MODE=MySQL;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    open-in-view: false
+  flyway:
+    enabled: false
+
+eventsphere:
+  jwt:
+    secret: ${JWT_SECRET:EventSphereEnterpriseSecretKey2026ForHS512SigningMustBeAtLeast64BytesLong!}
+    expiration-ms: ${JWT_EXPIRATION_MS:86400000}
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+  api-docs:
+    path: /v3/api-docs

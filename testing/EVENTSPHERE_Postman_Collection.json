@@ -1,0 +1,26 @@
+{
+  "info": {
+    "name": "EVENTSPHERE Enterprise API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8101/api/v1" },
+    { "key": "token", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "1. Auth Login Super Admin",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/auth/login",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\"email\":\"superadmin@eventsphere.demo\",\"password\":\"EventSphere@1234\"}" }
+      }
+    },
+    { "name": "2. Analytics Dashboard", "request": { "method": "GET", "url": "{{baseUrl}}/analytics/dashboard", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }] } },
+    { "name": "3. Discover Events", "request": { "method": "GET", "url": "{{baseUrl}}/events", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }] } },
+    { "name": "4. Student QR Tickets", "request": { "method": "GET", "url": "{{baseUrl}}/tickets/me", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }] } },
+    { "name": "5. Communities & Posts", "request": { "method": "GET", "url": "{{baseUrl}}/communities", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }] } },
+    { "name": "6. Volunteer Applications", "request": { "method": "GET", "url": "{{baseUrl}}/volunteers/applications", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }] } }
+  ]
+}

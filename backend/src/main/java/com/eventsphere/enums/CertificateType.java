@@ -1,0 +1,9 @@
+package com.eventsphere.enums;
+
+public enum CertificateType {
+    EVENT_PARTICIPATION,
+    VOLUNTEER_PARTICIPATION,
+    WORKSHOP_COMPLETION,
+    COMPETITION_PARTICIPATION,
+    COMMUNITY_CONTRIBUTION
+}

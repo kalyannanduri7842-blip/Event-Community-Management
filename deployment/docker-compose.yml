@@ -1,0 +1,47 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: eventsphere-mysql
+    environment:
+      MYSQL_DATABASE: eventsphere_db
+      MYSQL_USER: eventsphere_user
+      MYSQL_PASSWORD: eventsphere_dev_password
+      MYSQL_ROOT_PASSWORD: eventsphere_root_password
+    ports:
+      - "3311:3306"
+    volumes:
+      - eventsphere_mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: ../backend
+    container_name: eventsphere-backend
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      SPRING_PROFILES_ACTIVE: mysql
+      SERVER_PORT: 8101
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/eventsphere_db?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+      SPRING_DATASOURCE_USERNAME: eventsphere_user
+      SPRING_DATASOURCE_PASSWORD: eventsphere_dev_password
+      JWT_SECRET: ${JWT_SECRET:-EventSphereEnterpriseSecretKey2026ForHS512SigningMustBeAtLeast64BytesLong!}
+    ports:
+      - "8101:8101"
+
+  frontend:
+    build:
+      context: ../frontend
+    container_name: eventsphere-frontend
+    depends_on:
+      - backend
+    ports:
+      - "5189:80"
+
+volumes:
+  eventsphere_mysql_data:
